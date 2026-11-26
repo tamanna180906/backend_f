@@ -5,17 +5,21 @@ const { Schema } = mongoose
 const userSchema = new Schema({
     email: {
         type: String,
-        required: true,
-        unique: true
+        required: true
     },
-    otp: {
-        type: String,
-        required: true,
-        unique: true
+    username:{
+        type:String
     },
-    isLogin:{
-        type:Boolean,
-        default:false
+    password:{
+        type:String
+    },
+    role:{
+        type:String,
+        enum:['student','teacher','management'],
+        default:'student'
+    },
+    permission:{
+        type:[String]
     }
 })
 
